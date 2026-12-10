@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191223-4744-CrimConjectureTwoSquareRectairGrundy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $r$ and $k$ be integers with $0 \\le k < r$. Conjecture 2 asserts the following formula for the Sprague–Grundy value of the square rectair $R^k_{r,r}$.\n\n1. $G(R^k_{r,r})=0$ if $r$ is even or $k<r-1$.\n2. $G(R^k_{r,r})=1$ if $r\\in\\{3,5\\}$, $r$ is odd, and $k=r-1$.\n3. $G(R^k_{r,r})=2$ in every other case.",
+          "title": "Sprague–Grundy values of square rectairs in CRIM (Conjecture 2)",
+          "value": "The formula predicts an exact normal-play value for every square rectair, including the staircase case $k=r-1$ and the boundary $r=1$."
+        },
+        "zh": {
+          "statement": "设 $r,k$ 为整数且 $0 \\le k < r$。猜想 2 断言，正方形 rectair 分拆 $R^k_{r,r}$ 的 Sprague–Grundy 值满足下列公式。\n\n1. 若 $r$ 为偶数或 $k<r-1$，则 $G(R^k_{r,r})=0$。\n2. 若 $r\\in\\{3,5\\}$、$r$ 为奇数且 $k=r-1$，则 $G(R^k_{r,r})=1$。\n3. 在其余情形下，$G(R^k_{r,r})=2$。",
+          "title": "CRIM 正方形 rectair 的 Sprague–Grundy 值（猜想 2）",
+          "value": "该公式断言了所有正方形 rectair 的正常玩法精确值，包括 $k=r-1$ 的阶梯分拆及 $r=1$ 的边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "§5, Conjecture 2, printed and PDF p. 18.",
+        "path": "README.md",
+        "prior_credit": "Bašić, Gottlieb and Krnc posed the formula in Conjecture 2. Theorem 19 of the same version gives Conway pair $(1,0)$ for the one-cell partition $[1]$. TrureTuring formalizes the refutation at the admissible pair $(r,k)=(1,0)$ in `D5.S0.Certificates.Games.CrimRectairSquareBoundaryRefutation.result` at commit `5f1bb01d92f79c036c93b564d2a7931573620ef4`.",
+        "revision": "c14089213e6c1806fff6087e5652648726b77671",
+        "sha256": "97496c259a3dc24beacb793b56126a6ac056864bc7bc4fa77bcde5d4a72e348f"
+      },
+      "state": "preparing",
+      "target_digest": "03add5fdb71d07d6eb52d184fd32b9e028cc24d05fbc0148a335ffb1df8dfc7b"
+    }
+  }
 }
