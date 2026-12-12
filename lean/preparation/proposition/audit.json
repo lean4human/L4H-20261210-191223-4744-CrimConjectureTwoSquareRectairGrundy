@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Side length zero admits no truncation. Side length one admits truncation zero.",
+      "clause": "domain",
+      "conclusion": "At every admissible pair the assertion is the equality of the ordinary game value and the case formula.",
+      "definitions": "The first parameter is both the row count and the longest row, and the second is the number of shorter rows.",
+      "dependencies": "The same two parameters are passed to the square rectair constructor and used to select the printed cases.",
+      "hypotheses": "Nonnegative truncation is built into the natural-number type. Strictly greater side length is the explicit hypothesis.",
+      "nonvacuity": "Side length one with truncation zero is legal, and truncation zero is legal for every positive side length.",
+      "quantifiers": "Both binders are universal. Each admissible pair of integers corresponds to one pair of natural numbers satisfying the strict bound.",
+      "scope_and_credit": "The quantifiers and hypotheses are those printed by Bašić, Gottlieb and Krnc in Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero truncation empties the tail. The maximal truncation leaves one full row and ends the tail at length one.",
+      "clause": "square-rectair",
+      "conclusion": "There are exactly as many rows as the given side length. The output is the square specialization of the displayed rectair shape.",
+      "definitions": "List replication counts the full rows and the mapped finite range gives the consecutive lengths from one below the side length down to the side length minus truncation.",
+      "dependencies": "Natural subtraction represents these positive row lengths exactly on the stated domain, and list concatenation preserves their descending order.",
+      "hypotheses": "The strict bound ensures the diagram has at least one full row and the descending tail, when present, ends at a positive length.",
+      "nonvacuity": "The singleton partition occurs at side length one and truncation zero. A square with sides two gives two rows of length two.",
+      "quantifiers": "For each admissible pair the constructor returns one Young diagram with the common row and column dimension.",
+      "scope_and_credit": "The shape is the specialization of the original authors’ general rectair definition in Section Two, subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no row options. A one-row diagram has an option leading to the empty diagram.",
+      "clause": "row-deletion",
+      "conclusion": "Each row option deletes exactly one row and closes the gap by preserving the order of the surviving rows.",
+      "definitions": "The first option removes the current row. The recursive options prepend that row to the results of deletions farther down the list.",
+      "dependencies": "The auxiliary decrease lemma uses positivity of the removed row to show a strict decrease in total cell count.",
+      "hypotheses": "The row-length list is positive on all reachable nonempty positions, so every actual row passes the deletion guard.",
+      "nonvacuity": "Deleting the single row of the one-cell rectair produces the terminal empty diagram.",
+      "quantifiers": "The list recursion reaches every row of every position to which the evaluator is applied.",
+      "scope_and_credit": "Row deletion is the first kind of move in the paper’s Section Three. The separate column clause accounts for the other kind.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty diagram has no column moves. Its one-cell predecessor has a column move to the empty diagram.",
+      "clause": "column-deletion",
+      "conclusion": "Deleting a row after conjugating, then conjugating the result, returns exactly the diagram after deleting the selected column.",
+      "definitions": "The column height counts rows longer than its zero-based index. Total cell count bounds the width, and filtering drops heights of zero.",
+      "dependencies": "Conjugation preserves the number of cells, so strict decrease for row deletion transfers to deletion of a column.",
+      "hypotheses": "The diagrams have nonincreasing positive row lengths, and conjugation and row deletion preserve that representation.",
+      "nonvacuity": "The singleton diagram has both kinds of move. Their common follower contributes once to the finite set of values.",
+      "quantifiers": "Conjugation exposes every positive column of every reachable diagram as a row that can be deleted.",
+      "scope_and_credit": "The column rule is the conjugate construction stated in Section Three, page eight, of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no legal options the value set is empty and the least excluded natural number is zero.",
+      "clause": "normal-play-grundy",
+      "conclusion": "The finite range contains a missing number by cardinality. Every smaller candidate belongs to the same range, so its minimum missing number is the ordinary least excluded value.",
+      "definitions": "The minimum is taken among natural numbers absent from the option set and below one plus its cardinality.",
+      "dependencies": "The strict cell-count decrease licenses well-founded recursion, and conversion to a finite set removes repeated values.",
+      "hypotheses": "Every position has finitely many followers and every move strictly reduces the sum of its row lengths.",
+      "nonvacuity": "The one-cell position has the terminal follower, so its option-value set consists of the single value zero.",
+      "quantifiers": "For each position the fixed point evaluates the value of every legal follower and forms the set of those values.",
+      "scope_and_credit": "Section Two, subsection Three, gives the ordinary and misère conventions. The target uses the ordinary value, the first component in Theorem Nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even sides enter the first case at maximal truncation. Odd sides at maximal truncation proceed to the inner conditional.",
+      "clause": "value-zero",
+      "conclusion": "For this entire region the right-hand side of the target equality is the natural number zero.",
+      "definitions": "Remainder zero on division by two tests even side length. Strict comparison with the predecessor tests truncation below the staircase.",
+      "dependencies": "This comparison uses the usual game value computed for the constructed square rectair and the natural remainder operator.",
+      "hypotheses": "The strict domain bound ensures side length is positive, so its natural predecessor represents subtraction by one in the paper.",
+      "nonvacuity": "Side length two and truncation one show the parity test suffices. Side length three and truncation zero show the strict truncation test suffices.",
+      "quantifiers": "The first case covers all allowed pairs for which at least one of the listed tests holds.",
+      "scope_and_credit": "The first line of the source’s case formula states the same disjunction and the same candidate value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For side length three or five the maximal truncation enters this case. Lower truncation enters the case for zero.",
+      "clause": "value-one",
+      "conclusion": "The right-hand side is one exactly when the printed middle case applies.",
+      "definitions": "The two equalities in Lean select membership in the two-element set of exceptional side lengths.",
+      "dependencies": "The equivalence of the explicit source conditions and the inner test uses the strict domain inequality and the ordering of the cases.",
+      "hypotheses": "Failure of the outer test gives odd side length and truncation at least its predecessor. The domain forces truncation to equal that predecessor.",
+      "nonvacuity": "The permitted pairs of side length three with truncation two and side length five with truncation four witness this case.",
+      "quantifiers": "The middle case covers precisely the allowed pairs reaching the inner test with side length three or five.",
+      "scope_and_credit": "The exceptional side lengths come from the middle line of the authors’ Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-cell position remains included. Its normal-play value is one by the source’s Theorem Nineteen.",
+      "clause": "value-two",
+      "conclusion": "The printed formula and Lean right-hand side both assert value two on this remaining domain.",
+      "definitions": "The fallthrough describes maximal truncation at an odd side length other than the exceptional lengths three and five.",
+      "dependencies": "The source counterexample uses the first component of the one-cell Conway pair. The frozen equality retains the conjectured candidate at that input.",
+      "hypotheses": "The outer test must fail, and the inner test excludes three and five. No further restriction on the positive side length is imposed.",
+      "nonvacuity": "Side length one with truncation zero and side length seven with truncation six satisfy both fallthrough tests.",
+      "quantifiers": "The final case applies to every admissible pair that satisfies neither earlier case.",
+      "scope_and_credit": "The last line of Conjecture Two is the authors’ assertion. Theorem Nineteen supplies its counterexample, and the fixed Trureturing declaration formalizes the negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f5343c39b7a948be648715cf2b00d31a1f11cb274f59683b0a10851a92d6557",
+  "repository": "lean4human/L4H-20261210-191223-4744-CrimConjectureTwoSquareRectairGrundy",
+  "reviewer_operation": "site-review-olHCCONW3r3xDsFDSMej1DJqkdl0U6tWYA67-U8T2js",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript accounts for the two universal parameters, their complete domain, the square specialization of the rectair definition, both move types and the terminal and recursive game values. It preserves all three printed cases of Conjecture Two, including side length one and truncation zero in the final case. The original authors’ Theorem Nineteen supplies the normal-play value at that input, settling the universal conjecture by a counterexample. The positive assertion is preserved in the target so the fixed Trureturing declaration can be cited for its negation.",
+  "source_digest": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e",
+  "target_id": "proposition"
+}

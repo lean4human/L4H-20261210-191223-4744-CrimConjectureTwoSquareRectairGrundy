@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r$ and $k$ be integers with $0 \\le k < r$. Conjecture 2 asserts the following formula for the Sprague–Grundy value of the square rectair $R^k_{r,r}$.",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r k : ℕ, k < r →\n    crimSquareGrundy (crimSquareRectair r k) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partition $R^k_{r,r}=[r^{\\,r-k},r-1,\\ldots,r-k]$ has $r-k$ copies of the part $r$, followed by the $k$ parts $r-1$ through $r-k$ in descending order. The tail is empty for $k=0$.",
+      "id": "square-rectair",
+      "lean_fragment": "private def crimSquareRectair (r k : ℕ) : crimSquarePosition :=\n  List.replicate (r - k) r ++ (List.range k).map (fun i => r - (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In CRIM (Column-Row Impartial Merge), a move deletes any row or column from the partition’s Young diagram and closes the gap.",
+      "id": "row-deletion",
+      "lean_fragment": "private def crimSquareRowMoves (p : crimSquarePosition) : List crimSquarePosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Column deletion is row deletion on the conjugate partition followed by conjugation again.",
+      "id": "column-deletion",
+      "lean_fragment": "private def crimSquareHeight (p : crimSquarePosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimSquareConjugate (p : crimSquarePosition) : crimSquarePosition :=\n  ((List.range p.sum).map (crimSquareHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimSquareMoves (p : crimSquarePosition) : List crimSquarePosition :=\n  crimSquareRowMoves p ++ (crimSquareRowMoves (crimSquareConjugate p)).map crimSquareConjugate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play, $G$ of the empty partition is $0$. At every other position $G$ is the least nonnegative integer absent from the set of values of its legal followers.",
+      "id": "normal-play-grundy",
+      "lean_fragment": "private def crimSquareMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimSquareMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimSquareMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimSquareGrundy : crimSquarePosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimSquareMex ((crimSquareMoves p).attach.map\n      (fun q => rec q.val (crimSquareMoveDecreases p q.val q.property))).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $G(R^k_{r,r})=0$ if $r$ is even or $k<r-1$.",
+      "id": "value-zero",
+      "lean_fragment": "if r % 2 = 0 ∨ k < r - 1 then 0 else if r = 3 ∨ r = 5 then 1 else 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $G(R^k_{r,r})=1$ if $r\\in\\{3,5\\}$, $r$ is odd, and $k=r-1$.",
+      "id": "value-one",
+      "lean_fragment": "if r % 2 = 0 ∨ k < r - 1 then 0 else if r = 3 ∨ r = 5 then 1 else 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $G(R^k_{r,r})=2$ in every other case.",
+      "id": "value-two",
+      "lean_fragment": "else if r = 3 ∨ r = 5 then 1 else 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8eafadbc1c068beaf502732bf96a12c28d2815a0",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the printed three-case conjecture for every admissible square rectair. It defines the game value recursively from the positions reached by deleting one row or one column.",
+      "credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc proposed Conjecture Two. Their Theorem Nineteen supplies the one-cell value of one, whereas the conjecture predicts two. Trureturing formalized the resulting refutation.",
+      "motivation": "Square rectairs range from full squares to staircases. Their normal-play Sprague–Grundy values determine how these positions contribute to disjunctive sums of impartial games.",
+      "statement": "Let $r$ and $k$ be integers with $0 \\le k < r$. Conjecture 2 asserts the following formula for the Sprague–Grundy value of the square rectair $R^k_{r,r}$.\n\n1. $G(R^k_{r,r})=0$ if $r$ is even or $k<r-1$.\n2. $G(R^k_{r,r})=1$ if $r\\in\\{3,5\\}$, $r$ is odd, and $k=r-1$.\n3. $G(R^k_{r,r})=2$ in every other case.",
+      "title": "Sprague–Grundy values of square rectairs in CRIM (Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "目标保留原印猜想对所有合法正方形 rectair 的三分支取值断言，并从每次删除一行或一列所得的局面递归定义博弈值。",
+      "credit": "Ina Bašić、Eric Gottlieb 与 Matjaž Krnc 提出了猜想二。同版定理十九给出单格局面的正常玩法值为一，原猜想在该处给出二。Trureturing 形式化了这个反例对整条猜想的否证。",
+      "motivation": "正方形 rectair 随截阶从完整正方形过渡到阶梯分拆。其正常玩法的 Sprague–Grundy 值决定这些局面对无偏博弈析取和的贡献。",
+      "statement": "设 $r,k$ 为整数且 $0 \\le k < r$。猜想 2 断言，正方形 rectair 分拆 $R^k_{r,r}$ 的 Sprague–Grundy 值满足下列公式。\n\n1. 若 $r$ 为偶数或 $k<r-1$，则 $G(R^k_{r,r})=0$。\n2. 若 $r\\in\\{3,5\\}$、$r$ 为奇数且 $k=r-1$，则 $G(R^k_{r,r})=1$。\n3. 在其余情形下，$G(R^k_{r,r})=2$。",
+      "title": "CRIM 正方形 rectair 的 Sprague–Grundy 值（猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191223-4744-CrimConjectureTwoSquareRectairGrundy",
+  "review_scope": {
+    "boundary_cases": "Zero truncation gives a square rectangle. Maximal truncation gives a staircase. Side length one and truncation zero give the one-cell position, whose only distinct follower is the terminal empty partition.",
+    "correspondence": {
+      "conclusion": "For each allowed pair Lean asserts the printed equality between the game value of the square rectair and the candidate produced by the three cases.",
+      "correspondence": "When the first test fails, the side length is odd and truncation equals the side length minus one. The inner test therefore only needs to check the exceptional side lengths three and five.",
+      "definitions": "Sections Two and Three supply the rectair shape, partition conjugation, the two legal move types and the normal-play convention for the least excluded value.",
+      "hypotheses": "The paper allows all integers whose truncation is nonnegative and strictly below the common side length. Both variables are then natural numbers.",
+      "reviewer": "site-review-olHCCONW3r3xDsFDSMej1DJqkdl0U6tWYA67-U8T2js",
+      "scope": "The target asserts the full printed Conjecture Two. Conjecture Four separately states a staircase formula and Question Three independently asks for values across the full rectair family.",
+      "source_statement": "Section Five, Conjecture Two on printed page eighteen of the first arXiv version asserts a three-case formula for every admissible square rectair."
+    },
+    "dependencies": "The target defines CRIM with Mathlib lists, finite sets and well-founded recursion. The independently cited Trureturing declaration supplies the disproof for a later proof submission.",
+    "domains": "The parameters are naturals with truncation strictly below side length. The constructor and its legal followers give partitions represented by nonincreasing lists of positive row lengths.",
+    "nonvacuity": "Side length two and truncation zero enter the first case. Side length three and truncation two enter the second. Side length one and truncation zero enter the third.",
+    "preparer": "site-publication-8eafadbc1c068beaf502732bf96a12c28d2815a0",
+    "reviewer": "site-review-olHCCONW3r3xDsFDSMej1DJqkdl0U6tWYA67-U8T2js",
+    "source_sha256": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e",
+    "target_digest": "03add5fdb71d07d6eb52d184fd32b9e028cc24d05fbc0148a335ffb1df8dfc7b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "Section Five, Conjecture Two, printed and PDF page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc posed Conjecture Two. Their Theorem Nineteen in the same version gives the one-cell rectair a normal-play value of one. The printed formula gives two at side length one and truncation index zero, so the theorem supplies a counterexample to the full conjecture. TrureTuring formalized this refutation in the linked fixed declaration.",
+    "revision": "8eafadbc1c068beaf502732bf96a12c28d2815a0",
+    "sha256": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e"
+  },
+  "source_digest": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e",
+  "sources": {
+    "README.md": {
+      "sha256": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- CRIM evaluator adapted from TrureTuring, Apache-2.0.\n-- D5/S0/Certificates/Games/CrimGrundyRefutation.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4, lines 46–158.\n\n/-- Row lengths. -/\nprivate abbrev crimSquarePosition := List ℕ\n\n/-- Remove any positive row, preserving the order of all remaining rows. -/\nprivate def crimSquareRowMoves (p : crimSquarePosition) : List crimSquarePosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimSquareHeight (p : crimSquarePosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimSquareConjugate (p : crimSquarePosition) : crimSquarePosition :=\n  ((List.range p.sum).map (crimSquareHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimSquareMoves (p : crimSquarePosition) : List crimSquarePosition :=\n  crimSquareRowMoves p ++ (crimSquareRowMoves (crimSquareConjugate p)).map crimSquareConjugate\n\nprivate def crimSquareRowDecreases (p q : crimSquarePosition) (h : q ∈ crimSquareRowMoves p) : q.sum < p.sum := by\n  induction p generalizing q with\n  | nil => simp [crimSquareRowMoves] at h\n  | cons n p ih =>\n    simp only [crimSquareRowMoves, List.mem_append, List.mem_map] at h\n    rcases h with h | ⟨s, hs, rfl⟩\n    · split_ifs at h with hn\n      · simp at h\n      · simp only [List.mem_singleton] at h\n        subst q\n        simp only [List.sum_cons]\n        omega\n    · simpa using Nat.add_lt_add_left (ih s hs) n\n\nprivate def crimSquareSumIndicator (w n : ℕ) (h : n ≤ w) :\n    ((List.range w).map (fun j => if j < n then 1 else 0)).sum = n := by\n  induction w with\n  | zero =>\n    have : n = 0 := by omega\n    subst n\n    simp\n  | succ w ih =>\n    rw [List.range_succ, List.map_append, List.sum_append]\n    simp only [List.map_singleton, List.sum_singleton]\n    by_cases hn : n ≤ w\n    · rw [ih hn, if_neg (by omega)]\n      omega\n    · have : n = w + 1 := by omega\n      subst n\n      have he : ((List.range w).map (fun j => if j < w + 1 then 1 else 0)) =\n          (List.range w).map (fun _ => 1) := by\n        apply List.map_congr_left\n        intro j hj\n        simp only [List.mem_range] at hj\n        simp [show j < w + 1 by omega]\n      rw [he]\n      simp\n\nprivate def crimSquareSumHeights (p : crimSquarePosition) (w : ℕ) (h : ∀ n ∈ p, n ≤ w) :\n    ((List.range w).map (crimSquareHeight p)).sum = p.sum := by\n  induction p with\n  | nil => simp [crimSquareHeight]\n  | cons n p ih =>\n    change ((List.range w).map (fun j => (if j < n then 1 else 0) + crimSquareHeight p j)).sum =\n      n + p.sum\n    rw [List.sum_map_add, crimSquareSumIndicator w n (h n (by simp)),\n      ih (fun x hx => h x (by simp [hx]))]\n\nprivate def crimSquareSumNonzero (p : crimSquarePosition) : (p.filter (· != 0)).sum = p.sum := by\n  induction p with\n  | nil => rfl\n  | cons n p ih =>\n    by_cases hn : n = 0 <;> simp [hn, ih]\n\nprivate def crimSquareConjugateSum (p : crimSquarePosition) : (crimSquareConjugate p).sum = p.sum := by\n  rw [crimSquareConjugate, crimSquareSumNonzero]\n  exact crimSquareSumHeights p p.sum (fun n hn => List.single_le_sum (fun x _ => Nat.zero_le x) n hn)\n\nprivate def crimSquareMoveDecreases (p q : crimSquarePosition) (h : q ∈ crimSquareMoves p) : q.sum < p.sum := by\n  simp only [crimSquareMoves, List.mem_append, List.mem_map] at h\n  rcases h with h | ⟨s, hs, rfl⟩\n  · exact crimSquareRowDecreases p q h\n  · simpa [crimSquareConjugateSum] using crimSquareRowDecreases (crimSquareConjugate p) s hs\n\nprivate def crimSquareMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimSquareMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimSquareMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimSquareGrundy : crimSquarePosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimSquareMex ((crimSquareMoves p).attach.map\n      (fun q => rec q.val (crimSquareMoveDecreases p q.val q.property))).toFinset\n\n/-- The square rectair has r - k rows of length r followed by k descending lengths. -/\nprivate def crimSquareRectair (r k : ℕ) : crimSquarePosition :=\n  List.replicate (r - k) r ++ (List.range k).map (fun i => r - (i + 1))\n\n/-- The formula in Conjecture 2 of arXiv:2606.16828v1, p. 18. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r k : ℕ, k < r →\n    crimSquareGrundy (crimSquareRectair r k) =\n      if r % 2 = 0 ∨ k < r - 1 then 0 else if r = 3 ∨ r = 5 then 1 else 2\n",
+    "state": "preparing",
+    "target_digest": "03add5fdb71d07d6eb52d184fd32b9e028cc24d05fbc0148a335ffb1df8dfc7b"
+  },
+  "target_id": "proposition"
+}
