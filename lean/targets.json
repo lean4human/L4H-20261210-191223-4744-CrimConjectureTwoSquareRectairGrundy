@@ -24,6 +24,30 @@
           "value": "猜想断言了每个正方形 rectair 的正常玩法 Sprague–Grundy 精确值，涵盖阶梯分拆和单格局面。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero truncation gives a square rectangle. Maximal truncation gives a staircase. Side length one and truncation zero give the one-cell position, whose only distinct follower is the terminal empty partition.",
+        "correspondence": {
+          "conclusion": "For each allowed pair Lean asserts the printed equality between the game value of the square rectair and the candidate produced by the three cases.",
+          "correspondence": "When the first test fails, the side length is odd and truncation equals the side length minus one. The inner test therefore only needs to check the exceptional side lengths three and five.",
+          "definitions": "Sections Two and Three supply the rectair shape, partition conjugation, the two legal move types and the normal-play convention for the least excluded value.",
+          "hypotheses": "The paper allows all integers whose truncation is nonnegative and strictly below the common side length. Both variables are then natural numbers.",
+          "reviewer": "site-review-olHCCONW3r3xDsFDSMej1DJqkdl0U6tWYA67-U8T2js",
+          "scope": "The target asserts the full printed Conjecture Two. Conjecture Four separately states a staircase formula and Question Three independently asks for values across the full rectair family.",
+          "source_statement": "Section Five, Conjecture Two on printed page eighteen of the first arXiv version asserts a three-case formula for every admissible square rectair."
+        },
+        "dependencies": "The target defines CRIM with Mathlib lists, finite sets and well-founded recursion. The independently cited Trureturing declaration supplies the disproof for a later proof submission.",
+        "domains": "The parameters are naturals with truncation strictly below side length. The constructor and its legal followers give partitions represented by nonincreasing lists of positive row lengths.",
+        "evidence": {
+          "audit_sha256": "e5e62691396949e30521ee5f4a09b4abf0b8db45f0c3d158801e0d60397db406",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f5343c39b7a948be648715cf2b00d31a1f11cb274f59683b0a10851a92d6557"
+        },
+        "nonvacuity": "Side length two and truncation zero enter the first case. Side length three and truncation two enter the second. Side length one and truncation zero enter the third.",
+        "preparer": "site-publication-8eafadbc1c068beaf502732bf96a12c28d2815a0",
+        "reviewer": "site-review-olHCCONW3r3xDsFDSMej1DJqkdl0U6tWYA67-U8T2js",
+        "source_sha256": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e",
+        "target_digest": "03add5fdb71d07d6eb52d184fd32b9e028cc24d05fbc0148a335ffb1df8dfc7b"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "8eafadbc1c068beaf502732bf96a12c28d2815a0",
         "sha256": "98f77c4c4b66cbbd021aedca6051052d1b60a1d5d015c79dedd23ca3e9574b8e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03add5fdb71d07d6eb52d184fd32b9e028cc24d05fbc0148a335ffb1df8dfc7b"
     }
   }
